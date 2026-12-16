@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Driftsave · Free cloud saves for every PC game</title>
+  <meta name="description" content="Driftsave gives your PC games cloud saves, even the ones that never had them. Free, private, and synced through your own Google Drive, Dropbox, OneDrive, iCloud Drive or Syncthing." />
+  <meta name="theme-color" content="#07080c" />
+  <meta property="og:title" content="Driftsave · Free cloud saves for every PC game" />
+  <meta property="og:description" content="Pick up where you left off on any PC. Free, private, and stored in your own cloud." />
+  <meta property="og:image" content="assets/logo-512.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png" />
+  <link rel="apple-touch-icon" href="assets/logo-180.png" />
+  <script>
+    // Animate unless the visitor's system asks for less motion. Their choice on the page's own button wins.
+    (function () {
+      var pick = null;
+      try { pick = localStorage.getItem("animations"); } catch (e) {}
+      if (pick ? pick === "on" : !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=mxqfgphd" />
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" />Driftsave</a>
+    <a class="item active" href="./">Home</a>
+    <a class="item" href="#how">How it works</a>
+    <a class="item" href="#storage">Storage</a>
+    <a class="item" href="#features">Features</a>
+    <a class="item" href="#faq">FAQ</a>
+    <a class="item cta" href="#download">Download</a>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><span class="dot"></span><span><b>Free</b> · No account with us<span class="roomy"> · Your saves stay in your own cloud</span></span></div>
+      <h1><span class="grad" id="headline">Your saves, on every PC you play on.</span></h1>
+      <p class="lead">
+        Driftsave gives your PC games cloud saves, including the ones that never had them.
+        Play on your desktop tonight and carry on from your laptop tomorrow.
+      </p>
+      <div class="actions">
+        <a class="btn light" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          Download for Windows <span class="soon">Soon</span>
+        </a>
+        <a class="btn glass" href="#how">See how it works</a>
+      </div>
+      <p class="fine">Windows 10 and 11. Free forever, no ads, no tracking.</p>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="wall" id="wall"></div>
+
+      <div class="window" id="demo">
+        <div class="chrome"><i></i><i></i><i></i><span>Driftsave</span></div>
+        <div class="app-top">
+          <div class="app-brand"><img src="assets/logo.svg" alt="" />Driftsave</div>
+          <div class="app-acct"><span>Syncing to Google Drive as <b>you@gmail.com</b></span> <span class="mini-btn">Change</span></div>
+        </div>
+        <div class="app-bar">
+          <span class="search">Search games…</span>
+          <span class="grow">42 games · 39 synced · 3 to sync</span>
+          <span class="mini-btn primary">Sync all (3)</span>
+        </div>
+        <svg class="demo-cursor" viewBox="0 0 24 24" width="26" height="26"><path d="M5 3l14 8.2-6.2 1.5L9.6 18.6z" fill="#fff" stroke="#0b0d12" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <div class="rows">
+          <div class="row"><div><div class="n">Starfall Odyssey</div><div class="m">12 files · 48 MB · saved 2 hours ago</div></div><span class="pill up">Changed on this PC</span><span class="mini-btn primary act">Upload</span><span class="sw"></span></div>
+          <div class="row"><div><div class="n">Hollow Keep</div><div class="m">3 files · 1.2 MB · Cloud: 20 min ago from LAPTOP</div></div><span class="pill down">Newer in the cloud</span><span class="mini-btn primary act">Download</span><span class="sw"></span></div>
+          <div class="row"><div><div class="n">Pixel Kart <span class="badge">Emulator</span></div><div class="m">1 file · 840 KB · saved yesterday</div></div><span class="pill ok">✓ Synced</span><span class="spacer act"></span><span class="sw"></span></div>
+          <div class="row"><div><div class="n">Neon Circuit</div><div class="m">Steam Cloud already saves this game.</div></div><span class="pill off">Not syncing</span><span class="spacer act"></span><span class="sw offsw"></span></div>
+        </div>
+      </div>
+    </div>
+    <button class="motion-toggle" id="motionToggle" type="button" hidden>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+      <span>Pause animations</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- How it works -->
+    <section id="how">
+      <div class="wrap center">
+        <div class="kicker reveal">How it works</div>
+        <h2 class="reveal">Three steps. <span class="dim">Then forget about it.</span></h2>
+        <p class="section-lead reveal">No folders to hunt for, no files to copy by hand. Driftsave already knows where tens of thousands of games keep their saves.</p>
+        <ol class="steps">
+          <li class="step reveal">
+            <div class="step-visual" aria-hidden="true">
+              <div class="v-connect">
+                <span class="v-google"><svg viewBox="0 0 48 48" width="16" height="16"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Sign in with Google</span>
+                <div class="v-chips"><span class="c-db">Dropbox</span><span class="c-od">OneDrive</span><span class="c-ic">iCloud</span><span class="c-st">Syncthing</span></div>
+              </div>
+            </div>
+            <div class="step-marker"><span>1</span></div>
+            <h3>Connect your cloud</h3>
+            <p>Sign in with Google, or pick Dropbox, OneDrive, iCloud Drive or Syncthing. There's no Driftsave account to make.</p>
+          </li>
+          <li class="step reveal">
+            <div class="step-visual" aria-hidden="true">
+              <div class="v-scan">
+                <div class="v-scan-head"><span class="v-spin"></span><span>Found <span id="scanCount">42</span> games</span></div>
+                <div class="v-line"><i class="ok">✓</i>Starfall Odyssey<em>48 MB</em></div>
+                <div class="v-line"><i class="ok">✓</i>Pixel Kart<em>840 KB</em></div>
+                <div class="v-line dim"><i>–</i>Neon Circuit<em>Steam Cloud</em></div>
+              </div>
+            </div>
+            <div class="step-marker"><span>2</span></div>
+            <h3>It finds your saves</h3>
+            <p>Driftsave scans your PC and lists every game it recognises, emulators included. Games that already have cloud saves are skipped for you.</p>
+          </li>
+          <li class="step reveal">
+            <div class="step-visual" aria-hidden="true">
+              <div class="v-devices">
+                <div class="v-pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Desktop</div>
+                <div class="v-arrow"><span></span></div>
+                <div class="v-pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2 19h20"/></svg>Laptop</div>
+              </div>
+            </div>
+            <div class="step-marker"><span>3</span></div>
+            <h3>Play anywhere</h3>
+            <p>Install Driftsave on your other PCs with the same cloud. Your latest saves are waiting, and the old ones are backed up first.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Storage choices -->
+    <section id="storage">
+      <div class="wrap center">
+        <div class="kicker reveal">Your cloud, your choice</div>
+        <h2 class="reveal">Saves live where <span class="dim">you already store things.</span></h2>
+        <p class="section-lead reveal">Driftsave has no servers and never holds your files. It keeps them in storage you already own, so they're yours even if Driftsave disappeared tomorrow.</p>
+
+        <div class="lineup reveal">
+          <div class="tabs" role="tablist" aria-label="Where to keep your saves">
+            <button class="tab" role="tab" aria-selected="true" aria-controls="p-google" id="t-google">Google Drive</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="p-dropbox" id="t-dropbox">Dropbox</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="p-onedrive" id="t-onedrive">OneDrive</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="p-icloud" id="t-icloud">iCloud Drive</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="p-syncthing" id="t-syncthing">Syncthing</button>
+          </div>
+
+          <div class="panel" role="tabpanel" id="p-google" aria-labelledby="t-google">
+            <div>
+              <h3>Google Drive</h3>
+              <p>The simplest option: click <b>Sign in with Google</b> and you're done. Saves go into a hidden app folder in your own Drive, using your free 15&nbsp;GB.</p>
+              <ul>
+                <li>Driftsave can only see its own hidden folder, never your other files</li>
+                <li>Doesn't clutter your Drive with visible folders</li>
+                <li>Sign out any time and Driftsave's access ends</li>
+              </ul>
+            </div>
+            <div class="provider-art art-google"><span class="big">Drive</span><span class="path">Hidden app folder · only Driftsave can see it</span></div>
+          </div>
+          <div class="panel" role="tabpanel" id="p-dropbox" aria-labelledby="t-dropbox" hidden>
+            <div>
+              <h3>Dropbox</h3>
+              <p>Driftsave finds your Dropbox folder automatically. It keeps saves in a <b>Driftsave</b> folder there, and Dropbox copies them to your other PCs.</p>
+              <ul>
+                <li>No sign-in inside Driftsave at all</li>
+                <li>Works with personal and business Dropbox</li>
+                <li>Half-copied files are ignored until Dropbox finishes</li>
+              </ul>
+            </div>
+            <div class="provider-art art-dropbox"><span class="big">Dropbox</span><span class="path">Dropbox\Driftsave</span></div>
+          </div>
+          <div class="panel" role="tabpanel" id="p-onedrive" aria-labelledby="t-onedrive" hidden>
+            <div>
+              <h3>OneDrive</h3>
+              <p>Already built into Windows. Driftsave lists your personal and work or school OneDrive accounts, and you pick one.</p>
+              <ul>
+                <li>Nothing extra to install on Windows</li>
+                <li>Personal, work and school accounts all work</li>
+                <li>Conflicted copies made by OneDrive are ignored</li>
+              </ul>
+            </div>
+            <div class="provider-art art-onedrive"><span class="big">OneDrive</span><span class="path">OneDrive\Driftsave</span></div>
+          </div>
+          <div class="panel" role="tabpanel" id="p-icloud" aria-labelledby="t-icloud" hidden>
+            <div>
+              <h3>iCloud Drive</h3>
+              <p>Use the storage that comes with your Apple account. Install iCloud for Windows and Driftsave picks up your iCloud Drive folder.</p>
+              <ul>
+                <li>Great if you already pay for iCloud+</li>
+                <li>Found automatically once iCloud for Windows is set up</li>
+                <li>Saves stay with your Apple account</li>
+              </ul>
+            </div>
+            <div class="provider-art art-icloud"><span class="big">iCloud</span><span class="path">iCloudDrive\Driftsave</span></div>
+          </div>
+          <div class="panel" role="tabpanel" id="p-syncthing" aria-labelledby="t-syncthing" hidden>
+            <div>
+              <h3>Syncthing</h3>
+              <p>No cloud at all: your PCs sync directly with each other over your own network or the internet, end-to-end encrypted.</p>
+              <ul>
+                <li>Free, open source, nothing stored on anyone's servers</li>
+                <li>Driftsave reads your Syncthing folders automatically</li>
+                <li>Or choose any folder that any other sync app keeps in sync</li>
+              </ul>
+            </div>
+            <div class="provider-art art-syncthing"><span class="big">Syncthing</span><span class="path">Sync\Driftsave</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="wrap">
+        <div class="kicker reveal">Built to never lose a save</div>
+        <h2 class="reveal">Careful by default. <span class="dim">Because a lost save is a lost weekend.</span></h2>
+        <div class="fx-grid">
+          <article class="fx fx-wide reveal">
+            <div class="fx-visual v-conflict">
+              <p class="vc-q"><b>Hollow Keep</b> was played on two PCs. Which saves should stay?</p>
+              <div class="vc-opts" role="group" aria-label="Try it: choose which saves to keep">
+                <button type="button" class="vc-opt" data-keep="pc" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                  <span><b>Keep this PC's saves</b><em data-idle="Saved 10 minutes ago">Saved 10 minutes ago</em></span>
+                </button>
+                <button type="button" class="vc-opt" data-keep="cloud" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.46A3.8 3.8 0 0 1 17.5 18.5z"/></svg>
+                  <span><b>Use the cloud saves</b><em data-idle="From LAPTOP, 1 hour ago">From LAPTOP, 1 hour ago</em></span>
+                </button>
+              </div>
+              <p class="vc-result" aria-live="polite">Try it. Pick either one.</p>
+            </div>
+            <div class="fx-text">
+              <h3>Conflicts never overwrite</h3>
+              <p>Played on two PCs without syncing? Driftsave notices and asks. Whichever you don't pick is kept too.</p>
+            </div>
+          </article>
+
+          <article class="fx fx-narrow reveal">
+            <div class="fx-visual v-versions" aria-hidden="true">
+              <div class="vv-stack" id="versions">
+                <div class="vv-card"><i></i><b>Just now</b><em>This PC · 48 MB</em></div>
+                <div class="vv-card"><i></i><b>2 hours ago</b><em>LAPTOP · 48 MB</em></div>
+                <div class="vv-card"><i></i><b>Yesterday</b><em>This PC · 47 MB</em></div>
+                <div class="vv-card"><i></i><b>Last week</b><em>LAPTOP · 45 MB</em></div>
+              </div>
+              <div class="vv-ticks" id="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="fx-text">
+              <h3>Ten versions to fall back on</h3>
+              <p>Your last 10 cloud saves stay for every game, and your PC's own saves are backed up before anything replaces them.</p>
+            </div>
+          </article>
+
+          <article class="fx reveal">
+            <div class="fx-visual v-skip">
+              <div class="vs-row"><span><b>Neon Circuit</b><em data-on="Driftsave will sync it too" data-off="Steam Cloud saves it">Steam Cloud saves it</em></span><button type="button" class="vs-sw" role="switch" aria-checked="false" aria-label="Sync Neon Circuit"></button></div>
+              <div class="vs-row"><span><b>Rally Dusk</b><em data-on="Driftsave will sync it too" data-off="Saves online already">Saves online already</em></span><button type="button" class="vs-sw" role="switch" aria-checked="false" aria-label="Sync Rally Dusk"></button></div>
+              <div class="vs-row"><span><b>Hollow Keep</b><em data-on="No cloud saves, so synced" data-off="Not syncing">No cloud saves, so synced</em></span><button type="button" class="vs-sw" role="switch" aria-checked="true" aria-label="Sync Hollow Keep"></button></div>
+            </div>
+            <div class="fx-text">
+              <h3>Skips games that already sync</h3>
+              <p>Games saved by Steam Cloud, Epic, Battle.net, EA or Ubisoft are left alone. One switch turns any of them back on.</p>
+            </div>
+          </article>
+
+          <article class="fx reveal">
+            <div class="fx-visual v-emu" id="emu" aria-hidden="true">
+              <div class="ve-grid"><span>Dolphin</span><span>PCSX2</span><span>RetroArch</span><span>PPSSPP</span><span>RPCS3</span><span>Cemu</span></div>
+              <div class="ve-beam"></div>
+            </div>
+            <div class="fx-text">
+              <h3>Emulators included</h3>
+              <p>Dolphin and PPSSPP saves turn up on their own. Portable ones like PCSX2, RPCS3, RetroArch and Cemu work from your Games folder.</p>
+            </div>
+          </article>
+
+          <article class="fx reveal">
+            <div class="fx-visual v-private" id="private" aria-hidden="true">
+              <div class="vp-line">
+                <div class="vp-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Your PC</div>
+                <div class="vp-wire"><i></i><i></i><i></i></div>
+                <div class="vp-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.46A3.8 3.8 0 0 1 17.5 18.5z"/></svg>Your cloud</div>
+              </div>
+              <div class="vp-none">Driftsave servers: none</div>
+            </div>
+            <div class="fx-text">
+              <h3>Private by design</h3>
+              <p>Saves go straight from your PC to your own cloud. No Driftsave account, no analytics, and your sign-in is encrypted on your PC.</p>
+            </div>
+          </article>
+        </div>
+
+        <dl class="stats">
+          <div class="reveal"><dt>games with known save locations</dt><dd><span data-count="20000">20,000</span>+</dd></div>
+          <div class="reveal"><dt>places you can keep your saves</dt><dd><span data-count="5">5</span></dd></div>
+          <div class="reveal"><dt>versions kept for every game</dt><dd><span data-count="10">10</span></dd></div>
+          <div class="reveal"><dt>to use it, now and later</dt><dd>$0</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="wrap center">
+        <div class="kicker reveal">Questions</div>
+        <h2 class="reveal">Good to know</h2>
+        <div class="faq" style="text-align:left">
+          <details class="reveal">
+            <summary>Does Driftsave cost anything?</summary>
+            <p>No. Driftsave is free, with no ads and no premium tier. Your saves use storage you already have, like the free 15&nbsp;GB that comes with every Google account. Game saves are usually tiny, so you're unlikely to notice.</p>
+          </details>
+          <details class="reveal">
+            <summary>Can Driftsave see the other files in my Google Drive?</summary>
+            <p>No. Driftsave asks Google only for its own hidden app folder. It can't see, open or change anything else in your Drive, and those files don't show up in your Drive's normal view either.</p>
+          </details>
+          <details class="reveal">
+            <summary>Do I need an account with Driftsave?</summary>
+            <p>No. There's no Driftsave account and no Driftsave server. You either sign in with Google or choose a folder that Dropbox, OneDrive, iCloud Drive or Syncthing already keeps in sync.</p>
+          </details>
+          <details class="reveal">
+            <summary>What about games that already have cloud saves?</summary>
+            <p>Driftsave checks how each game is installed. If Steam Cloud, Epic, Battle.net, EA, Ubisoft or the game's own online service already saves it, Driftsave skips it by default so you don't end up with two copies fighting each other. You can switch any game back on.</p>
+          </details>
+          <details class="reveal">
+            <summary>What happens if I play on two PCs before syncing?</summary>
+            <p>Driftsave shows that the game changed in two places and lets you pick which saves to keep. Whichever you don't pick is still kept: older versions stay in the cloud, and saves on your PC are backed up before being replaced.</p>
+          </details>
+          <details class="reveal">
+            <summary>Does it work on Mac, Linux or Steam Deck?</summary>
+            <p>Driftsave is Windows-only for now. Other platforms may follow.</p>
+          </details>
+          <details class="reveal">
+            <summary>How do I remove my data?</summary>
+            <p>Sign out in Driftsave to end its access. To delete the saves it stored in Google Drive, open Google Drive on the web, go to <b>Settings → Manage apps → Driftsave → Options → Delete hidden app data</b>. If you used a sync folder, just delete its <b>Driftsave</b> folder. More in the <a href="privacy.html">privacy policy</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download">
+      <div class="wrap">
+        <div class="final reveal">
+          <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+          <img src="assets/logo.svg" alt="Driftsave logo" />
+          <h2>Never start a save over again.</h2>
+          <p class="section-lead" style="margin-left:auto;margin-right:auto">Driftsave for Windows is in testing and arriving soon. It's free, and it always will be.</p>
+          <div class="actions">
+            <span class="btn light" aria-disabled="true">Download for Windows <span class="soon">Soon</span></span>
+            <a class="btn glass" href="privacy.html">Read the privacy policy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <div class="fbrand"><img src="assets/logo.svg" alt="" />Driftsave</div>
+          <div>Free cloud saves for PC games.</div>
+        </div>
+        <nav aria-label="Footer">
+          <a href="./">Home</a>
+          <a href="#how">How it works</a>
+          <a href="#faq">FAQ</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms of service</a>
+          <a href="https://github.com/JordanClough">Contact</a>
+        </nav>
+      </div>
+      <p class="legal">
+        © <span id="year">2026</span> Driftsave. Driftsave is an independent project and isn't affiliated with or endorsed by Google, Dropbox, Microsoft, Apple, Syncthing, Valve or any game publisher. All product names are trademarks of their owners.
+        Save-location data comes from the <a href="https://github.com/mtkennerly/ludusavi-manifest">Ludusavi manifest</a>, built from <a href="https://www.pcgamingwiki.com/">PCGamingWiki</a> (CC BY-NC-SA 3.0).
+        Game titles shown on this page are made up.
+      </p>
+    </div>
+  </footer>
+
+  <script src="vendor/gsap.min.js?v=mxqfgphd"></script>
+  <script src="vendor/ScrollTrigger.min.js?v=mxqfgphd"></script>
+  <script src="vendor/SplitText.min.js?v=mxqfgphd"></script>
+  <script src="script.js?v=mxqfgphd"></script>
+</body>
+</html>

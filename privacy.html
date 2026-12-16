@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy policy · Driftsave</title>
+  <meta name="description" content="How Driftsave handles your data: it has no servers, keeps your saves in your own cloud storage, and collects nothing about you." />
+  <meta name="theme-color" content="#07080c" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png" />
+  <link rel="stylesheet" href="styles.css?v=mxqfgphd" />
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" />Driftsave</a>
+    <a class="item" href="./">Home</a>
+    <a class="item active" href="privacy.html">Privacy</a>
+    <a class="item" href="terms.html">Terms</a>
+    <a class="item cta" href="./#download">Download</a>
+  </nav>
+
+  <main class="doc">
+    <div class="wrap">
+      <h1>Privacy policy</h1>
+      <p class="updated">Last updated: December 16, 2026</p>
+
+      <div class="summary">
+        <h2>The short version</h2>
+        <ul>
+          <li>Driftsave is a desktop app for Windows. It has <b>no servers</b>, and there is no Driftsave account.</li>
+          <li>Your game saves go to <b>storage you control</b>: a hidden app folder in your own Google Drive, or a folder you choose that Dropbox, OneDrive, iCloud Drive, Syncthing or a similar app keeps in sync.</li>
+          <li>Driftsave <b>collects nothing</b> about you. No analytics, no ads, no tracking, no selling or sharing of data.</li>
+          <li>With Google Drive, Driftsave can only access <b>its own hidden folder</b>, never your other files.</li>
+        </ul>
+      </div>
+
+      <h2>Who we are</h2>
+      <p>Driftsave ("Driftsave", "we", "us") is a free, independent app that backs up and syncs PC game save files between your computers. This policy covers the Driftsave desktop app and this website.</p>
+
+      <h2>What Driftsave does on your PC</h2>
+      <p>To find your saves, Driftsave reads folders on your computer where games commonly keep save files (for example <code>Documents</code>, <code>AppData</code> and your games folders). It also checks how games are installed (for example through Steam or Epic) so it can skip games that already have cloud saves. All of this happens <b>on your PC</b>; none of it is sent to us.</p>
+      <p>Driftsave keeps these files in <code>%LOCALAPPDATA%\Driftsave</code> on your PC:</p>
+      <ul>
+        <li>your settings, such as which games to sync and where to keep your saves;</li>
+        <li>a record of what was last synced, and a cache of file fingerprints so it doesn't re-read unchanged files;</li>
+        <li>local backups of your saves, made before Driftsave replaces them (the newest 5 per game are kept);</li>
+        <li>if you sign in with Google, your Google sign-in token, <b>encrypted</b> with your Windows account's built-in protection (DPAPI) so other Windows users can't read it.</li>
+      </ul>
+
+      <h2>Information from Google</h2>
+      <p>If you choose <b>Sign in with Google</b>, Driftsave asks for these permissions and nothing more:</p>
+      <table>
+        <tr><th>Permission</th><th>What Driftsave uses it for</th></tr>
+        <tr><td><code>drive.appdata</code><br />"See, create, and delete its own configuration data in your Google Drive"</td><td>To store your save snapshots in a hidden folder that only Driftsave can access, and to list, download and delete those snapshots. Driftsave cannot see, open or change any other file in your Drive.</td></tr>
+        <tr><td><code>openid</code> and <code>email</code></td><td>To show you which Google account you're signed in with. Your email address stays on your PC and is never sent anywhere else.</td></tr>
+      </table>
+      <p>What Driftsave stores in your Drive's hidden app folder: zip files of your game saves, along with each game's name, a fingerprint of the save files, the time of the upload, and your computer's name (so you can see which PC a save came from).</p>
+      <p>Driftsave talks to Google directly from your PC. We never receive your Google data, your sign-in token, or your files.</p>
+      <p><b>Driftsave's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</b> In particular, Driftsave uses Google user data only to provide its save-sync features, does not transfer it to anyone, does not use it for advertising, and does not let humans read it.</p>
+
+      <h2>Sync folders (Dropbox, OneDrive, iCloud Drive, Syncthing…)</h2>
+      <p>If you choose a sync folder instead, Driftsave writes the same save snapshots into a <code>Driftsave</code> folder inside the folder you pick. Your sync app then copies them to your other computers under that service's own privacy policy. Driftsave doesn't sign in to these services or talk to them directly.</p>
+
+      <h2>Network connections</h2>
+      <p>Besides Google (only if you sign in with Google), Driftsave downloads a public database of where games keep their saves from GitHub (<code>raw.githubusercontent.com</code>). Like any website, GitHub can see your IP address when this happens. No information about you or your games is sent with the request.</p>
+      <p>This website is hosted on GitHub Pages, which may log visitors' IP addresses for security under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>. The site itself uses no cookies, analytics or trackers. If you use the button that plays or pauses animations, your choice is saved in your own browser and isn't sent anywhere.</p>
+
+      <h2>What we don't do</h2>
+      <ul>
+        <li>We don't run servers that receive your data, and we don't collect analytics, crash reports or usage statistics.</li>
+        <li>We don't sell, rent, share or transfer your data to anyone.</li>
+        <li>We don't use your data for advertising or to train AI models.</li>
+      </ul>
+
+      <h2 id="keeping-or-deleting-your-data">Keeping or deleting your data</h2>
+      <p>Your data stays until you delete it. Driftsave keeps the 10 most recent cloud versions of each game and deletes older ones automatically.</p>
+      <ul>
+        <li><b>Stop Driftsave's access to Google:</b> click <b>Change → Sign out</b> in Driftsave, which revokes its access. You can also remove it at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
+        <li><b>Delete saves stored in Google Drive:</b> open <a href="https://drive.google.com/drive/settings">Google Drive settings</a> → <b>Manage apps</b> → <b>Driftsave</b> → <b>Options</b> → <b>Delete hidden app data</b>.</li>
+        <li><b>Delete saves stored in a sync folder:</b> delete the <code>Driftsave</code> folder inside it.</li>
+        <li><b>Delete everything on your PC:</b> uninstall Driftsave and delete <code>%LOCALAPPDATA%\Driftsave</code>.</li>
+      </ul>
+
+      <h2>Security</h2>
+      <p>Connections to Google use HTTPS. Your Google sign-in token is encrypted on your PC. Driftsave never writes save files outside the game folders they came from, and it backs up your existing saves before replacing them.</p>
+
+      <h2>Children</h2>
+      <p>Driftsave doesn't knowingly collect any personal information from anyone, including children under 13. Google's own age rules apply to Google accounts.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If this policy changes, we'll update it here and change the date at the top. If a change affects how Google user data is used, we'll ask for your consent in the app first.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about this policy or your data? Contact the developer through <a href="https://github.com/JordanClough">GitHub</a>.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div><div class="fbrand"><img src="assets/logo.svg" alt="" />Driftsave</div><div>Free cloud saves for PC games.</div></div>
+        <nav aria-label="Footer">
+          <a href="./">Home</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms of service</a>
+          <a href="https://github.com/JordanClough">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
